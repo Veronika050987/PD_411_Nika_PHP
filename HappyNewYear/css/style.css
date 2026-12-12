@@ -6,7 +6,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	background-image: linear-gradient(to bottom right, #7FFFD4, #4682B4);
+	background-image: linear-gradient(to bottom right, #40E0D0, #9370DB);
 	background-attachment: fixed;
 	margin: 30px;
 	padding-top: 10px;
@@ -74,6 +74,14 @@ h1 {
 	margin-top: -55px;
 }
 
+.controls {
+	display: flex;
+	gap: 20px;
+	margin-bottom: 30px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
 #btn-music {
 	background-color: #1E90FF;
 	color: white;
@@ -83,7 +91,6 @@ h1 {
 	font-weight: bold;
 	border-radius: 30px;
 	cursor: pointer;
-	margin-bottom: 20px; /* Отступ до елки */
 	box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 	transition: all 0.3s ease;
 }
@@ -91,16 +98,88 @@ h1 {
 	#btn-music:hover {
 		background-color: #7FFFD4;
 		transform: translateY(-2px);
-		box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-		inset 0 -4px 5px rgba(0,100,0,0.5);
+		box-shadow: 0 6px 12px rgba(0,0,0,0.3), inset 0 -4px 5px rgba(0,100,0,0.5);
 		color: #000080;
 	}
 	#btn-music.active {
-		background-color: #8B008B; /* Красный цвет */
+		background-color: #8B008B;
 		animation: pulse 2s infinite; /* Пульсация */
 	}
 
 @keyframes pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0.7);
+	}
+
+	70% {
+		box-shadow: 0 0 0 15px rgba(139, 0, 139, 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0);
+	}
+}
+
+#snow-container 
+{
+	position: fixed; /* Фиксируем на экране, чтобы снег не прокручивался */
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	pointer-events: none; /* Чтобы снежинки не мешали кликать по кнопкам */
+	z-index: 9999; /* Поверх всех элементов */
+	overflow: hidden;
+}
+
+.snowflake 
+{
+	position: absolute;
+	top: -50px; /* Начинаем чуть выше экрана */
+	color: white;
+	text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); /* Легкое свечение */
+	animation-name: fall;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+/* --- Анимация падения --- */
+@keyframes fall {
+	0% {
+		transform: translateY(0) rotate(0deg);
+	}
+
+	100% {
+		transform: translateY(110vh) rotate(360deg); /* Падает вниз и вращается */
+	}
+}
+
+#btn-snow {
+	background-color: #008080;
+	color: white;
+	border: none;
+	padding: 12px 24px;
+	font-size: 18px;
+	font-weight: bold;
+	border-radius: 30px;
+	cursor: pointer;
+	box-shadow: 0 6px 12px rgba(0,0,0,0.3), inset 0 -4px 5px rgba(0,100,0,0.5);
+	transition: all 0.3s ease;
+}
+
+	#btn-snow:hover {
+		background-color: #00FFFF;
+		transform: translateY(-2px);
+		box-shadow: 0 6px 12px rgba(0,0,0,0.3), inset 0 -4px 5px rgba(0,100,0,0.5);
+		color: #000080;
+	}
+
+	#btn-snow.active {
+		background-color: #483D8B;
+		animation: pulse-snow 2s infinite;
+	}
+
+@keyframes pulse-snow {
 	0% {
 		box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7);
 	}
