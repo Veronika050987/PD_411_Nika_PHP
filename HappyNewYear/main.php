@@ -3,9 +3,15 @@
     <h1><?= $title; ?></h1>
 
 <div class="controls"> 
-    <button id="btn-music" onclick="toggleMusic()">🎵 Включить трек</button>
+    <button id="btn-audio" onclick="toggleAudio()">🎵 Включить трек</button>
+    <button id="btn-music" onclick="toggleMusic()">🎶 Включить музыку</button>
     <button id="btn-snow" onclick="toggleSnow()">❄️ Включить снег</button>
 </div>
+
+<audio id="my-audio" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Ваш браузер не поддерживает аудио.
+</audio>
 
     <div class="tree-container">
         <?php

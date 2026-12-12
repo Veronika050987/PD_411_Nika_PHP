@@ -1,5 +1,5 @@
 ﻿let audioCtx = null;
-let isPlaying = false;
+let isSynthPlaying = false;
 let musicTimer = null;
 
 // Полная мелодия: [Частота (Гц), Длительность (мс)]
@@ -30,7 +30,7 @@ const melody = [
 let noteIndex = 0;
 
 function playNextNote() {
-    if (!isPlaying) return;
+    if (!isSynthPlaying) return;
 
     const [freq, duration] = melody[noteIndex];
 
@@ -53,21 +53,54 @@ function playNextNote() {
     musicTimer = setTimeout(playNextNote, duration + 20);
 }
 
+function toggleAudio() {
+    const audio = document.getElementById('my-audio');
+    const btnAudio = document.getElementById('btn-audio');
+
+    if (isSynthPlaying) {
+        stopSynth();
+    }
+
+    if (audio.paused) {
+        audio.play();
+        btnAudio.classList.add('active');
+        btnAudio.textContent = '⏸ Трек';
+    } else {
+        audio.pause();
+        btnAudio.classList.remove('active');
+        btnAudio.textContent = '🎵 Трек';
+    }
+}
+
 function toggleMusic() {
+    const audio = document.getElementById('my-audio');
+    const btnAudio = document.getElementById('btn-audio');
     const btn = document.getElementById('btn-music');
 
-    if (!isPlaying) {
+    if (!audio.paused) {
+        audio.pause();
+        btnAudio.classList.remove('active');
+        btnAudio.textContent = '🎵 Трек';
+    }
+
+    if (!isSynthPlaying) {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        isPlaying = true;
+        isSynthPlaying = true;
         btn.classList.add('active');
-        btn.textContent = '⏸ Выключить трек';
+        btn.textContent = '⏸ Моя мелодия';
+        noteIndex = 0;
         playNextNote();
     } else {
-        isPlaying = false;
-        clearTimeout(musicTimer);
-        btn.classList.remove('active');
-        btn.textContent = '🎵 Включить трек';
+        stopSynth();
     }
+}
+
+function stopSynth() {
+    const btn = document.getElementById('btn-music');
+    isSynthPlaying = false;
+    clearTimeout(musicTimer);
+    btn.classList.remove('active');
+    btn.textContent = '🎶 Моя мелодия';
 }
