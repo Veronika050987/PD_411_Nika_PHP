@@ -14,6 +14,7 @@
 </audio>
 
     <div class="tree-container">
+        <div class="tree-topper">@</div>
         <?php
         renderTree(5)
         ?>

@@ -42,7 +42,7 @@ h1 {
 {
 	display: flex;
 	justify-content: center;
-	gap: 15px; /* Расстояние между ветками */
+	gap: 5px; /* Расстояние между ветками */
 	margin-bottom: 55px;
 }
 
@@ -181,6 +181,7 @@ h1 {
 	#btn-snow.active {
 		background-color: #483D8B;
 		animation: pulse-snow 2s infinite;
+		color: white;
 	}
 
 @keyframes pulse-snow {
@@ -316,4 +317,62 @@ h1 {
 	100% {
 		transform: rotate(0deg) translateY(0);
 	}
+}
+
+.tech-ball {
+	width: 50px; /* Чуть шире обычных листьев, чтобы текст влезал */
+	height: 50px;
+	font-size: 14px; /* Уменьшаем шрифт, чтобы C# и FreeBSD поместились */
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-weight: bold;
+	text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Тень для читаемости */
+	/* Эффект свечения (как у лампочки) */
+	box-shadow: 0 0 15px currentColor, /* Свечение в цвет фона */
+	inset 0 -4px 5px rgba(0,0,0,0.4);
+	/* Анимация мерцания */
+	animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Мерцание */
+@keyframes glow {
+	from {
+		filter: brightness(1);
+		transform: scale(1);
+	}
+
+	to {
+		filter: brightness(1.3); /* Ярче */
+		transform: scale(1.05); /* Чуть больше */
+	}
+}
+
+/* Для JS (желтый фон) делаем черный текст */
+.tech-ball[style*="F7DF1E"] {
+	text-shadow: none;
+	color: #000 !important;
+}
+
+.tree-topper {
+	width: 60px; /* Размер шара (подберите под ваши шарики) */
+	height: 60px;
+	background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00); /* Золотой объемный градиент */
+	border-radius: 50%;
+	/* Центрируем символ @ */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-family: Arial, sans-serif;
+	font-weight: 900;
+	font-size: 32px;
+	color: #fff;
+	/* Тень и свечение */
+	box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), /* Яркое золотое свечение вокруг */
+	inset 0 -5px 8px rgba(150, 50, 0, 0.5); /* Внутренняя тень для объема */
+	/* Позиционирование */
+	margin-bottom: -10px; /* Опускаем шарик чуть ниже, чтобы он "сел" на ветки */
+	z-index: 10;
+	position: relative;
 }
