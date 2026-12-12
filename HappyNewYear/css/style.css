@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
+html, body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden; /* ПРИНУДИТЕЛЬНО УБИРАЕТ ВСЮ ПРОКРУТКУ */
+}
+
 body {
 	font-family: Roboto Condensed;
 	background-color: #f0f8ff;
@@ -11,10 +19,10 @@ body {
 	background-attachment: fixed;
 	margin: 10px;
 	padding-top: 10px;
+	overflow-x: hidden;
 }
 h1 {
 	background-image: linear-gradient(to right, #FFEA00, #FF4500);
-	/*-webkit-background-clip: text;  Для Chrome, Safari, Edge, Opera */
 	background-clip: text;
 	color: transparent;
 	filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.6));
@@ -375,4 +383,39 @@ h1 {
 	margin-bottom: -10px; /* Опускаем шарик чуть ниже, чтобы он "сел" на ветки */
 	z-index: 10;
 	position: relative;
+}
+
+.signature {
+	/* Поднимаем подпись выше (уменьшаем верхний отступ) */
+	margin-top: 10px; /* Было 50px, теперь 10px — подпись поднимется */
+	margin-bottom: 20px;
+	width: 100%;
+	text-align: center;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	font-size: 2rem;
+	font-weight: 900;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	background-image: linear-gradient(to right, #FFFF00, #FF8C00, #FF0000);
+	background-clip: text;
+	color: transparent;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8))
+	drop-shadow(0 0 10px rgba(255, 215, 0, 1))
+	drop-shadow(0 0 25px rgba(255, 69, 0, 0.9));
+
+	animation: fadeInSignature 2s ease-out forwards;
+	opacity: 0;
+}
+
+/* Появление подписи */
+@keyframes fadeInSignature {
+	0% {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }

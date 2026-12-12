@@ -22,6 +22,7 @@
         <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img">
     </div>
 
+<div class="signature">Nika 2026</div>
 <?php include_once 'inc/footer.php'; ?>
 
 <div id="snow-container"></div>
