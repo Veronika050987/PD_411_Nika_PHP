@@ -18,6 +18,7 @@
         renderTree(5)
         ?>
         <div class="trunk"></div>
+        <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img">
     </div>
 
 <?php include_once 'inc/footer.php'; ?>
