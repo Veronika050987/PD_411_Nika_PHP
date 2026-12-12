@@ -1,4 +1,4 @@
-﻿<?php include_once 'data.php'; ?>
+<?php include_once 'data.php'; ?>
 <?php include_once 'inc/header.php'; ?>
     <h1><?= $title; ?></h1>
 
@@ -20,6 +20,7 @@
         ?>
         <div class="trunk"></div>
         <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img">
+        <img src="img/cat.png" alt="Cat programmer" class="cat-img">
     </div>
 
 <div class="signature">Nika 2026</div>
