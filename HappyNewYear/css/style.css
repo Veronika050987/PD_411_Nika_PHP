@@ -8,7 +8,7 @@ body {
 	align-items: center;
 	background-image: linear-gradient(to bottom right, #7FFFD4, #4682B4);
 	background-attachment: fixed;
-	margin: 0;
+	margin: 30px;
 	padding-top: 30px;
 }
 h1 {
@@ -16,8 +16,6 @@ h1 {
 	-webkit-background-clip: text; /* Для Chrome, Safari, Edge, Opera */
 	background-clip: text;
 	color: transparent;
-	/*-webkit-text-stroke: 2px #000000;  Черная обводка толщиной 2px */
-	/* Усиливаем тень для отрыва от фона */
 	filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.6));
 	font-size: 3rem;
 	font-weight: 900;
@@ -31,8 +29,6 @@ h1 {
 		-webkit-background-clip: text; /* Для Chrome, Safari, Edge, Opera */
 		background-clip: text;
 		color: transparent;
-		/*-webkit-text-stroke: 2px #000000;  Черная обводка толщиной 2px */
-		/* Усиливаем тень для отрыва от фона */
 		filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.6));
 		font-size: 3rem;
 		font-weight: 900;
@@ -54,8 +50,8 @@ h1 {
 {
 	display: flex;
 	justify-content: center;
-	gap: 10px; /* Расстояние между ветками */
-	margin: 5px 0;
+	gap: 15px; /* Расстояние между ветками */
+	margin-bottom: 55px;
 }
 
 .leaf {
@@ -69,19 +65,20 @@ h1 {
 	align-items: center;
 	font-weight: bold;
 	box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+	inset 0 -4px 5px rgba(0,100,0,0.5);
 	transition: transform 0.3s;
 }
 
-	.leaf:hover 
-	{
-		transform: scale(1.1);
-		background-color: #3cb371;
+	.leaf:hover {
+		transform: scale(1.15);
+		background-color: #00FA9A;
+		box-shadow: 0 0 20px #FFFACD; /* Свечение */
 	}
 
 .trunk 
 {
 	width: 20px;
-	height: 40px;
+	height: 80px;
 	background-color: #8b4513;
-	margin-top: -5px;
+	margin-top: -55px;
 }
