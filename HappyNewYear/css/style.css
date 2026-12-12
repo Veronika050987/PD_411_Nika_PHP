@@ -8,7 +8,38 @@ body {
 	align-items: center;
 	background-image: linear-gradient(to bottom right, #7FFFD4, #4682B4);
 	background-attachment: fixed;
+	margin: 0;
+	padding-top: 30px;
 }
+h1 {
+	background-image: linear-gradient(to right, #FFEA00, #FF4500);
+	-webkit-background-clip: text; /* Для Chrome, Safari, Edge, Opera */
+	background-clip: text;
+	color: transparent;
+	/*-webkit-text-stroke: 2px #000000;  Черная обводка толщиной 2px */
+	/* Усиливаем тень для отрыва от фона */
+	filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.6));
+	font-size: 3rem;
+	font-weight: 900;
+	text-align: center;
+	margin-bottom: 30px;
+	letter-spacing: 2px; /* Чуть раздвигаем буквы */
+}
+
+	h1:hover {
+		background-image: linear-gradient(to right, #FFA500, #DC143C);
+		-webkit-background-clip: text; /* Для Chrome, Safari, Edge, Opera */
+		background-clip: text;
+		color: transparent;
+		/*-webkit-text-stroke: 2px #000000;  Черная обводка толщиной 2px */
+		/* Усиливаем тень для отрыва от фона */
+		filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.6));
+		font-size: 3rem;
+		font-weight: 900;
+		text-align: center;
+		margin-bottom: 30px;
+		letter-spacing: 2px; /* Чуть раздвигаем буквы */
+	}
 
 .tree-container 
 {

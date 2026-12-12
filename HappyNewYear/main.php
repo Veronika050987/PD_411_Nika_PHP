@@ -3,7 +3,7 @@
     <h1><?= $title; ?></h1>
     <div class="tree-container">
         <?php
-        renderTree(4)
+        renderTree(5)
         ?>
         <div class="trunk"></div>
     </div>
