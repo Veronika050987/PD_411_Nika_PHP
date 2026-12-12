@@ -6,7 +6,8 @@ body {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	background-image: linear-gradient(to bottom right, #40E0D0, #9370DB);
+	background-image: linear-gradient(to bottom right, #9370DB, #40E0D0);
+	/*background-image: linear-gradient(to bottom right, #40E0D0, #9370DB);*/
 	background-attachment: fixed;
 	margin: 30px;
 	padding-top: 10px;
