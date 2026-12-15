@@ -1,8 +1,12 @@
+<?php include_once 'theme.php'; ?>
 <?php include_once 'data.php'; ?>
 <?php include_once 'inc/header.php'; ?>
     <h1><?= $title; ?></h1>
 
 <div class="controls"> 
+    <a href="?toggle_theme=1" class="btn-theme">
+        <?= isNightMode() ? '☀️ Дневной режим' : '🌙 Ночной режим' ?>
+    </a>
     <button id="btn-audio" onclick="toggleAudio()">🎵 Включить трек</button>
     <button id="btn-music" onclick="toggleMusic()">🎶 Включить музыку</button>
     <button id="btn-snow" onclick="toggleSnow()">❄️ Включить снег</button>

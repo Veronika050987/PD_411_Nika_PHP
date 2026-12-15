@@ -12,4 +12,5 @@
 	}
 	</style>
 </head>
-<body>
+<body class="<?= (($_SESSION['theme'] ?? 'day') === 'night') ? 'night-mode' : '' ?>"> 
+	<!--// for themes//-->
