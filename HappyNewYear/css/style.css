@@ -55,7 +55,6 @@ h1
 	position: relative;
 }
 
-/* Общие стили для узлов дерева (веток/листьев) */
 .node 
 {
 	display: flex;
@@ -69,7 +68,7 @@ h1
 	height: 40px;
 	background-color: #008000;
 	color: white;
-	border-radius: 50%; /* Круглая форма */
+	border-radius: 50%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
