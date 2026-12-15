@@ -174,7 +174,7 @@ h1 {
 	cursor: pointer;
 	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), /* Глубокая темная тень */
 	0 0 15px rgba(0, 128, 128, 0.6), /* Бирюзовое свечение вокруг */
-	inset 0 -4px 6px rgba(0, 50, 50, 0.6); /* Внутренняя тень (сделал темнее) */
+	inset 0 -4px 6px rgba(0, 50, 50, 0.6); /* Внутренняя тень */
 	transition: all 0.3s ease;
 }
 
@@ -218,7 +218,7 @@ h1 {
 	font-weight: bold;
 	border-radius: 30px;
 	cursor: pointer;
-	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(30, 144, 255, 0.6), /* Синее свечение */
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(30, 144, 255, 0.6),
 	inset 0 -4px 6px rgba(0, 50, 150, 0.6);
 	transition: all 0.3s ease;
 }
@@ -247,7 +247,7 @@ h1 {
 	border-radius: 30px;
 	cursor: pointer;
 	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 
-	0 0 15px rgba(255, 140, 0, 0.6), /* Оранжевое свечение */
+	0 0 15px rgba(255, 140, 0, 0.6),
 	inset 0 -4px 6px rgba(150, 50, 0, 0.6);
 	transition: all 0.3s ease;
 }
@@ -261,11 +261,11 @@ h1 {
 	}
 
 	#btn-music.active {
-		background-color: #9932CC; /* Красный при включении */
+		background-color: #9932CC;
 		animation: pulse-custom 2s infinite;
 	}
 
-/* Анимации (если их нет, добавьте) */
+
 @keyframes pulse-music {
 	0% {
 		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0.7);
@@ -310,7 +310,7 @@ h1 {
 	}
 
 	25% {
-		transform: rotate(-5deg) translateY(-5px); /* Наклон влево и чуть вверх */
+		transform: rotate(-5deg) translateY(-5px);
 	}
 
 	50% {
@@ -318,7 +318,7 @@ h1 {
 	}
 
 	75% {
-		transform: rotate(5deg) translateY(-5px); /* Наклон вправо и чуть вверх */
+		transform: rotate(5deg) translateY(-5px); 
 	}
 
 	100% {
@@ -363,11 +363,10 @@ h1 {
 }
 
 .tree-topper {
-	width: 60px; /* Размер шара (подберите под ваши шарики) */
+	width: 60px;
 	height: 60px;
 	background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00); /* Золотой объемный градиент */
 	border-radius: 50%;
-	/* Центрируем символ @ */
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -417,18 +416,16 @@ h1 {
 	}
 }
 
-.cat-img {
+.php-img {
 	width: 320px;
 	height: auto;
 	position: fixed;
 	right: 20px;
 	bottom: 310px;
 	z-index: 10;
-	/* Своя анимация покачивания */
 	animation: cat-bob 4s ease-in-out infinite;
 }
 
-/* Анимация для котика (чтобы не синхронно с пауком) */
 @keyframes cat-bob {
 	0% {
 		transform: translateY(0) rotate(0deg);

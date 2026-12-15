@@ -12,7 +12,6 @@ function toggleSnow()
         btn.classList.add('active');
         btn.textContent = '❄️ Выключить снег';
 
-        // Создаем снежинку каждые 100 мс
         snowInterval = setInterval(() => {
             createSnowflake();
         }, 100);
@@ -24,7 +23,6 @@ function toggleSnow()
         btn.textContent = '❄️ Включить снег';
         clearInterval(snowInterval);
 
-        // Удаляем все снежинки с экрана
         container.innerHTML = '';
     }
 }
@@ -33,11 +31,9 @@ function createSnowflake()
 {
     const container = document.getElementById('snow-container');
 
-    // Создаем элемент снежинки
     const flake = document.createElement('div');
     flake.classList.add('snowflake');
 
-    // Случайный символ снежинки (чтобы было разнообразнее)
     const symbols = ['❅', '❆', '❄', '✧', '•'];
     flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
@@ -55,10 +51,8 @@ function createSnowflake()
     // Случайная прозрачность (от 0.4 до 1)
     flake.style.opacity = Math.random() * 0.6 + 0.4;
 
-    // Добавляем снежинку на страницу
     container.appendChild(flake);
 
-    // Удаляем снежинку из DOM после завершения анимации, чтобы не грузить память
     setTimeout(() =>
     {
         flake.remove();

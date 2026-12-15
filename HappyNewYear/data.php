@@ -1,15 +1,15 @@
-﻿<?php
+<?php
 $title = "Happy New Year (X-mas tree)";
 
 function renderTree($maxLevel = 5)
 {
     $technologies = [
-        ['name' => 'HTML', 'color' => '#E34F26', 'text' => '#fff'], // Оранжевый
-        ['name' => 'JS', 'color' => '#F7DF1E', 'text' => '#000'], // Желтый
-        ['name' => 'C#', 'color' => '#9B4F96', 'text' => '#fff'], // Фиолетовый
-        ['name' => 'PHP', 'color' => '#777BB4', 'text' => '#fff'], // Сине-фиолетовый
-        ['name' => 'C++', 'color' => '#00599C', 'text' => '#fff'], // Синий
-        ['name' => 'FreeBSD', 'color' => '#AB2B28', 'text' => '#fff']  // Красный
+        ['name' => 'HTML', 'color' => '#E34F26', 'text' => '#fff'],
+        ['name' => 'JS', 'color' => '#F7DF1E', 'text' => '#000'],
+        ['name' => 'C#', 'color' => '#9B4F96', 'text' => '#fff'],
+        ['name' => 'PHP', 'color' => '#777BB4', 'text' => '#fff'],
+        ['name' => 'C++', 'color' => '#00599C', 'text' => '#fff'],
+        ['name' => 'FreeBSD', 'color' => '#AB2B28', 'text' => '#fff']
     ];
 
     $techIndex = 0;
@@ -34,10 +34,6 @@ function renderTree($maxLevel = 5)
             }
         }
 
-        //for ($i = 0; $i < $leavesCount; $i++)
-        //{
-        //    echo '<div class="leaf">' . $level . '</div>';
-        //}
         echo '</div>';
     }
 }

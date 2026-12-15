@@ -20,7 +20,7 @@
         ?>
         <div class="trunk"></div>
         <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img">
-        <img src="img/cat.png" alt="Cat programmer" class="cat-img">
+        <img src="img/php.png" alt="Cat programmer" class="php-img">
     </div>
 
 <div class="signature">Nika 2026</div>
