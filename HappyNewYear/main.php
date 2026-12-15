@@ -4,9 +4,11 @@
     <h1><?= $title; ?></h1>
 
 <div class="controls"> 
-    <a href="?toggle_theme=1" class="btn-theme">
-        <?= isNightMode() ? '☀️ Дневной режим' : '🌙 Ночной режим' ?>
-    </a>
+    <form method="post" style="display:inline">
+        <button type="submit" id="night_and_day" name="toggle_theme" value="1" class="btn-theme">
+            <?= isNightMode() ? '☀️ Дневной режим' : '🌙 Ночной режим' ?>
+        </button>
+    </form>
     <button id="btn-audio" onclick="toggleAudio()">🎵 Включить трек</button>
     <button id="btn-music" onclick="toggleMusic()">🎶 Включить музыку</button>
     <button id="btn-snow" onclick="toggleSnow()">❄️ Включить снег</button>
