@@ -77,7 +77,7 @@ function renderTree($maxLevel = 5)
         if ($level < $maxLevel) {
             $shapeData = $shapes[$garlandRow % count($shapes)];
             // figures number increases under rows: 3, 5, 7...
-            $ornamentsCount = $level * 2 - 1;
+            $ornamentsCount = ($level == 4) ? 11 : ($level * 2 - 1);
 
             echo '<div class="node garland-floor">';
             for ($g = 0; $g < $ornamentsCount; $g++) {
