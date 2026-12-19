@@ -2,8 +2,8 @@
 let isSynthPlaying = false;
 let musicTimer = null;
 
-// Полная мелодия: [Частота (Гц), Длительность (мс)]
-// Ноты: C=261.63, D=293.66, E=329.63, F=349.23, G=392.00, A=440.00
+// Melody: [Frequency (Hz), Duration (msec)]
+// Notes: C=261.63, D=293.66, E=329.63, F=349.23, G=392.00, A=440.00
 const melody = [
     // Фраза 1: E E E | E E E | E G C D E
     [329.63, 300], [329.63, 300], [329.63, 600],
@@ -24,7 +24,7 @@ const melody = [
     [349.23, 300], [349.23, 300], [349.23, 500], [349.23, 150],
     [349.23, 300], [329.63, 300], [329.63, 300], [329.63, 300],
     [392.00, 300], [392.00, 300], [349.23, 300], [293.66, 300],
-    [261.63, 1000] // Финальная длинная нота
+    [261.63, 1000] // Final
 ];
 
 let noteIndex = 0;
@@ -37,7 +37,7 @@ function playNextNote() {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
-    osc.type = 'triangle'; // Мягкое 8-битное звучание колокольчика
+    osc.type = 'triangle'; // 8-bit bell
     osc.frequency.value = freq;
 
     gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
@@ -64,11 +64,11 @@ function toggleAudio() {
     if (audio.paused) {
         audio.play();
         btnAudio.classList.add('active');
-        btnAudio.textContent = '⏸ Трек';
+        btnAudio.textContent = '⏸ Pause';
     } else {
         audio.pause();
         btnAudio.classList.remove('active');
-        btnAudio.textContent = '🎵 Трек';
+        btnAudio.textContent = '🎵 Track';
     }
 }
 
@@ -80,7 +80,7 @@ function toggleMusic() {
     if (!audio.paused) {
         audio.pause();
         btnAudio.classList.remove('active');
-        btnAudio.textContent = '🎵 Трек';
+        btnAudio.textContent = '🎵 Track';
     }
 
     if (!isSynthPlaying) {
@@ -89,7 +89,7 @@ function toggleMusic() {
 
         isSynthPlaying = true;
         btn.classList.add('active');
-        btn.textContent = '⏸ Моя мелодия';
+        btn.textContent = '⏸ Pause';
         noteIndex = 0;
         playNextNote();
     } else {
@@ -102,5 +102,5 @@ function stopSynth() {
     isSynthPlaying = false;
     clearTimeout(musicTimer);
     btn.classList.remove('active');
-    btn.textContent = '🎶 Моя мелодия';
+    btn.textContent = '🎶 My melody';
 }

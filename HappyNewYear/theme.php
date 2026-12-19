@@ -19,7 +19,7 @@ if (!isset($_SESSION['theme'])) {
 
 if (isset($_POST['toggle_theme'])) {
     $_SESSION['theme'] = ($_SESSION['theme'] === 'day') ? 'night' : 'day';
-    // Редирект, чтобы F5 не переключал тему заново
+    // redirect so F5 not to redo the theme
     $redirect = strtok($_SERVER['REQUEST_URI'], '?');
     header('Location: ' . $redirect);
     exit;

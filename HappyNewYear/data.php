@@ -1,5 +1,5 @@
 <?php
-$title = "Happy New Year (X-mas tree)";
+$title = "Happy New Year (Pine-tree Hyper Preprocessor)";
 
 function renderTree($maxLevel = 5)
 {
@@ -19,17 +19,17 @@ function renderTree($maxLevel = 5)
 
         $leavesCount = pow(2, $level - 1);
 
-        for ($i = 0; $i < $leavesCount; $i++) {
-            // Вставляем гирлянду начиная с 3-го уровня, чередуя с зелеными
-            if ($level >= 3 && $i % 2 != 0) {
-                // Берем технологию по кругу (остаток от деления)
+        for ($i = 0; $i < $leavesCount; $i++) 
+        {
+            if ($level >= 3 && $i % 2 != 0) 
+            {          
                 $tech = $technologies[$techIndex % count($technologies)];
 
                 echo '<div class="leaf tech-ball" style="background-color: ' . $tech['color'] . '; color: ' 
                     . $tech['text'] . ';">' . $tech['name'] . '</div>';
                 $techIndex++;
-            } else {
-                // Обычный зеленый лист
+            } else 
+            {
                 echo '<div class="leaf">' . $level . '</div>';
             }
         }

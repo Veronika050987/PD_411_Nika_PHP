@@ -6,17 +6,17 @@
 <div class="controls"> 
     <form method="post" style="display:inline">
         <button type="submit" id="night_and_day" name="toggle_theme" value="1" class="btn-theme">
-            <?= isNightMode() ? '☀️ Дневной режим' : '🌙 Ночной режим' ?>
+            <?= isNightMode() ? '☀️ Day mode' : '🌙 Night mode' ?>
         </button>
     </form>
-    <button id="btn-audio" onclick="toggleAudio()">🎵 Включить трек</button>
-    <button id="btn-music" onclick="toggleMusic()">🎶 Включить музыку</button>
-    <button id="btn-snow" onclick="toggleSnow()">❄️ Включить снег</button>
+    <button id="btn-audio" onclick="toggleAudio()">🎵 Track on</button>
+    <button id="btn-music" onclick="toggleMusic()">🎶 Music on</button>
+    <button id="btn-snow" onclick="toggleSnow()">❄️ Snow on</button>
 </div>
 
 <audio id="my-audio" loop>
     <source src="music.mp3" type="audio/mpeg">
-    Ваш браузер не поддерживает аудио.
+    Your browser doesn't support this file...
 </audio>
 
     <div class="tree-container">
@@ -26,7 +26,7 @@
         ?>
         <div class="trunk"></div>
         <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img">
-        <img src="img/php.png" alt="Cat programmer" class="php-img">
+        <img src="img/php.png" alt="PHP image" class="php-img">
     </div>
 
 <div class="signature">Nika 2026</div>

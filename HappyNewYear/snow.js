@@ -10,7 +10,7 @@ function toggleSnow()
     {
         isSnowing = true;
         btn.classList.add('active');
-        btn.textContent = '❄️ Выключить снег';
+        btn.textContent = '❄️ Snow off';
 
         snowInterval = setInterval(() => {
             createSnowflake();
@@ -20,7 +20,7 @@ function toggleSnow()
     {
         isSnowing = false;
         btn.classList.remove('active');
-        btn.textContent = '❄️ Включить снег';
+        btn.textContent = '❄️ Snow on';
         clearInterval(snowInterval);
 
         container.innerHTML = '';
@@ -37,18 +37,18 @@ function createSnowflake()
     const symbols = ['❅', '❆', '❄', '✧', '•'];
     flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
-    // Случайная позиция по горизонтали (0-100% ширины экрана)
+    // random horizontal position (0-100% screen width)
     flake.style.left = Math.random() * 100 + 'vw';
 
-    // Случайный размер (от 10px до 25px)
+    //random size (10px - 25px)
     const size = Math.random() * 15 + 10;
     flake.style.fontSize = size + 'px';
 
-    // Случайная длительность падения (от 3 до 7 секунд)
+    //random fall duration (3 - 7 sec)
     const duration = Math.random() * 4 + 3;
     flake.style.animationDuration = duration + 's';
 
-    // Случайная прозрачность (от 0.4 до 1)
+    //random opacity (0.4 - 1)
     flake.style.opacity = Math.random() * 0.6 + 0.4;
 
     container.appendChild(flake);
