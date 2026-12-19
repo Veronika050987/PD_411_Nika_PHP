@@ -52,16 +52,16 @@ h1
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	margin-top: 50px;
+	margin-top: 15px;
 	position: relative;
 }
 
-.node 
-{
+.node {
 	display: flex;
 	justify-content: center;
-	gap: 5px; /* Расстояние между ветками */
-	margin-bottom: 50px; /* Расстояние между этажами */
+	align-items: center;
+	gap: 8px; /* distance between branches */
+	margin-bottom: 10px; /* distance between rows */
 }
 
 .leaf 
@@ -92,7 +92,7 @@ h1
 	width: 20px;
 	height: 60px;
 	background-color: #8b4513;
-	margin-top: -50px;
+	margin-top: 0;
 }
 
 
@@ -531,4 +531,96 @@ h1
 	{
 		transform: translateY(0) rotate(0deg);
 	}
+}
+
+.ornament {
+	position: relative;
+	width: 42px;
+	height: 42px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	filter: drop-shadow(0 0 6px var(--glow));
+	transition: transform 0.3s ease;
+	cursor: pointer;
+}
+
+	.ornament:hover {
+		transform: scale(1.25);
+	}
+
+	.ornament svg {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	.ornament .number {
+		position: relative;
+		z-index: 2;
+		color: #ffffff;
+		font-weight: 900;
+		font-size: 13px;
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+		margin-top: 2px;
+	}
+
+.garland-controls {
+	margin-bottom: 10px;
+	gap: 10px;
+}
+
+.garland-btn {
+	background-color: rgba(255, 255, 255, 0.15);
+	backdrop-filter: blur(5px);
+	color: white;
+	border: 2px solid rgba(255, 255, 255, 0.4);
+	padding: 6px 14px;
+	font-size: 14px;
+	font-weight: bold;
+	border-radius: 20px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+	.garland-btn:hover {
+		background-color: rgba(255, 255, 255, 0.3);
+		transform: translateY(-2px);
+	}
+
+	.garland-btn.active {
+		background-color: #FFD700;
+		color: #191970;
+		border-color: #FFD700;
+		box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+	}
+
+@keyframes twinkle {
+	0%, 100% {
+		filter: drop-shadow(0 0 4px var(--glow)) brightness(0.75);
+		transform: scale(0.95);
+	}
+
+	50% {
+		filter: drop-shadow(0 0 16px var(--glow)) brightness(1.35);
+		transform: scale(1.08);
+	}
+}
+
+.mode-random .ornament {
+	animation: twinkle 1.8s infinite ease-in-out var(--rand-delay);
+}
+
+.mode-wave .ornament {
+	animation: twinkle 2s infinite ease-in-out calc(var(--row) * 0.3s);
+}
+
+.mode-runner .ornament {
+	animation: twinkle 2.2s infinite ease-in-out calc(var(--index) * 0.15s);
+}
+
+.mode-breathe .ornament {
+	animation: twinkle 3.5s infinite ease-in-out;
 }

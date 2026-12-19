@@ -14,12 +14,19 @@
     <button id="btn-snow" onclick="toggleSnow()">❄️ Snow on</button>
 </div>
 
+<div class="controls garland-controls">
+    <button class="garland-btn active" data-mode="mode-random">✨ Discordantly</button>
+    <button class="garland-btn" data-mode="mode-wave">🌊 Wave</button>
+    <button class="garland-btn" data-mode="mode-runner">🏃 Light</button>
+    <button class="garland-btn" data-mode="mode-breathe">🕯️ Attenuation</button>
+</div>
+
 <audio id="my-audio" loop>
     <source src="music.mp3" type="audio/mpeg">
     Your browser doesn't support this file...
 </audio>
 
-    <div class="tree-container">
+    <div class="tree-container mode-random" id="tree">
         <div class="tree-topper">@</div>
         <?php
         renderTree(5)
@@ -35,3 +42,4 @@
 <div id="snow-container"></div>
 <script src="music.js"></script>
 <script src="snow.js"></script>
+<script src="garland.js"></script>
