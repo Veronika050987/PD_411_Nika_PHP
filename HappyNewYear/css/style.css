@@ -624,3 +624,137 @@ h1
 .mode-breathe .ornament {
 	animation: twinkle 3.5s infinite ease-in-out;
 }
+
+.spider-img {
+	width: 320px;
+	height: auto;
+	position: fixed;
+	left: 20px;
+	bottom: 320px;
+	z-index: 10;
+	cursor: pointer;
+	animation: spider-look 4s ease-in-out infinite;
+}
+
+.spider-wish {
+	display: none;
+	position: fixed;
+	left: 345px;
+	bottom: 430px;
+	width: 260px;
+	padding: 16px 20px;
+	background: rgba(255, 255, 255, 0.95);
+	color: #191970;
+	border-radius: 20px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 215, 0, 0.6);
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 1.4;
+	z-index: 20;
+	animation: wishPopIn 0.3s ease-out forwards;
+}
+
+	.spider-wish::before {
+		content: "";
+		position: absolute;
+		left: -12px;
+		top: 50%;
+		transform: translateY(-50%);
+		border-width: 10px 12px 10px 0;
+		border-style: solid;
+		border-color: transparent rgba(255, 255, 255, 0.95) transparent transparent;
+	}
+
+body.night-mode .spider-wish {
+	background: linear-gradient(135deg, #0d0c22 0%, #1a1640 100%);
+	color: #ffffff;
+	border: 2px solid #FFD700;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 215, 0, 0.45);
+}
+
+	body.night-mode .spider-wish::before {
+		border-color: transparent #FFD700 transparent transparent;
+	}
+
+.spider-wish.show {
+	display: block;
+}
+
+@keyframes wishPopIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.8) translateX(-15px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1) translateX(0);
+	}
+}
+
+.php-img {
+	width: 280px;
+	height: auto;
+	position: fixed;
+	right: 20px;
+	bottom: 310px;
+	z-index: 10;
+	cursor: pointer;
+	animation: php-transform 4s ease-in-out infinite;
+}
+
+.php-wish {
+	display: none;
+	position: fixed;
+	right: 310px; 
+	bottom: 400px;
+	width: 260px;
+	padding: 16px 20px;
+	background: rgba(255, 255, 255, 0.95);
+	color: #191970;
+	border-radius: 20px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(138, 43, 226, 0.6);
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 1.4;
+	z-index: 20;
+	animation: phpWishPopIn 0.3s ease-out forwards;
+}
+
+	.php-wish::after {
+		content: "";
+		position: absolute;
+		right: -12px;
+		top: 50%;
+		transform: translateY(-50%);
+		border-width: 10px 0 10px 12px;
+		border-style: solid;
+		border-color: transparent transparent transparent rgba(255, 255, 255, 0.95);
+	}
+
+body.night-mode .php-wish {
+	background: linear-gradient(135deg, #0d0c22 0%, #1a1640 100%);
+	color: #ffffff;
+	border: 2px solid #00FFFF;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 255, 255, 0.45);
+}
+
+	body.night-mode .php-wish::after {
+		border-color: transparent transparent transparent #00FFFF;
+	}
+
+.php-wish.show {
+	display: block;
+}
+
+@keyframes phpWishPopIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.8) translateX(15px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: scale(1) translateX(0);
+	}
+}

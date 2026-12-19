@@ -32,8 +32,19 @@
         renderTree(5)
         ?>
         <div class="trunk"></div>
-        <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img">
-        <img src="img/php.png" alt="PHP image" class="php-img">
+        <img src="img/spider.png" alt="Spider with magnifying glass" class="spider-img" id="spider" title="Click me!">
+
+        <div class="spider-wish" id="spider-wish">
+            <?= "Caught you clicking! 🕷️🎄
+                Happy New Year! Wishing you a 2027 filled with cool discoveries, 
+                great energy, and dreams coming true! ✨ ✨ ✨" ?>
+        </div>
+        <img src="img/php.png" alt="PHP image" class="php-img" id="php-ball" title="Click me!">
+
+        <div class="php-wish" id="php-wish">
+        <?= "Happy New Year! 🎄<br>A little holiday cheer. May 2027 bring you cool projects, 
+                awesome memories, and everything you’re secretly wishing for! ✨ ✨ ✨" ?>
+</div>
     </div>
 
 <div class="signature">Nika 2026</div>
@@ -43,3 +54,5 @@
 <script src="music.js"></script>
 <script src="snow.js"></script>
 <script src="garland.js"></script>
+<script src="spider.js"></script>
+<script src="ball.js"></script>
