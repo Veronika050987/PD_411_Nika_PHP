@@ -9,7 +9,8 @@ html, body
 	overflow: hidden; /* ПРИНУДИТЕЛЬНО УБИРАЕТ ВСЮ ПРОКРУТКУ */
 }
 
-body {
+body 
+{
 	font-family: Roboto Condensed;
 	background-color: #f0f8ff;
 	display: flex;
@@ -22,8 +23,8 @@ body {
 	overflow-x: hidden;
 }
 
-	body.night-mode {
-		/*background-color: #0b1020;*/
+	body.night-mode 
+	{
 		background-image: linear-gradient(to bottom right, #191970, #4B0082);
 		color: #e6edf3;
 	}
@@ -63,7 +64,8 @@ h1
 	margin-bottom: 50px; /* Расстояние между этажами */
 }
 
-.leaf {
+.leaf 
+{
 	width: 40px;
 	height: 40px;
 	background-color: #008000;
@@ -78,10 +80,11 @@ h1
 	transition: transform 0.3s;
 }
 
-	.leaf:hover {
+	.leaf:hover 
+	{
 		transform: scale(1.15);
 		background-color: #00FA9A;
-		box-shadow: 0 0 20px #FFFACD; /* Свечение */
+		box-shadow: 0 0 20px #FFFACD; /* Lightning */
 	}
 
 .trunk 
@@ -93,7 +96,8 @@ h1
 }
 
 
-.controls {
+.controls 
+{
 	display: flex;
 	gap: 20px;
 	margin-bottom: 30px;
@@ -101,7 +105,8 @@ h1
 	flex-wrap: wrap;
 }
 
-#btn-music {
+#btn-music 
+{
 	background-color: #1E90FF;
 	color: white;
 	border: none;
@@ -114,66 +119,75 @@ h1
 	transition: all 0.3s ease;
 }
 
-	#btn-music:hover {
+	#btn-music:hover 
+	{
 		background-color: #7FFFD4;
 		transform: translateY(-2px);
 		box-shadow: 0 6px 12px rgba(0,0,0,0.3), inset 0 -4px 5px rgba(0,100,0,0.5);
 		color: #000080;
 	}
-	#btn-music.active {
+	#btn-music.active 
+	{
 		background-color: #8B008B;
-		animation: pulse 2s infinite; /* Пульсация */
+		animation: pulse 2s infinite; /* Pulsing */
 	}
 
-@keyframes pulse {
-	0% {
+@keyframes pulse 
+{
+	0% 
+	{
 		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0.7);
 	}
 
-	70% {
+	70% 
+	{
 		box-shadow: 0 0 0 15px rgba(139, 0, 139, 0);
 	}
 
-	100% {
+	100% 
+	{
 		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0);
 	}
 }
 
 #snow-container 
 {
-	position: fixed; /* Фиксируем на экране, чтобы снег не прокручивался */
+	position: fixed; /* fix snow */
 	top: 0;
 	left: 0;
 	width: 100vw;
 	height: 100vh;
-	pointer-events: none; /* Чтобы снежинки не мешали кликать по кнопкам */
-	z-index: 9999; /* Поверх всех элементов */
+	pointer-events: none; /* snowflakes do not disturb buttons pushing */
+	z-index: 9999; /* on the front of all the elements */
 	overflow: hidden;
 }
 
 .snowflake 
 {
 	position: absolute;
-	top: -50px; /* Начинаем чуть выше экрана */
+	top: -50px; /* a little bit more higher than the screen starts*/
 	color: white;
-	text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); /* Легкое свечение */
+	text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); /* a light glow (light) */
 	animation-name: fall;
 	animation-timing-function: linear;
 	animation-iteration-count: infinite;
 }
 
-/* --- Анимация падения --- */
-@keyframes fall {
-	0% {
+@keyframes fall 
+{
+	0% 
+	{
 		transform: translateY(0) rotate(0deg);
 	}
 
-	100% {
-		transform: translateY(110vh) rotate(360deg); /* Падает вниз и вращается */
+	100% 
+	{
+		transform: translateY(110vh) rotate(360deg); /* falls down and turns */
 	}
 }
 
-#btn-snow {
+#btn-snow 
+{
 	background-color: #008080;
 	color: white;
 	border: none;
@@ -182,41 +196,48 @@ h1
 	font-weight: bold;
 	border-radius: 30px;
 	cursor: pointer;
-	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), /* Глубокая темная тень */
-	0 0 15px rgba(0, 128, 128, 0.6), /* Бирюзовое свечение вокруг */
-	inset 0 -4px 6px rgba(0, 50, 50, 0.6); /* Внутренняя тень */
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), /* dark shadow */
+	0 0 15px rgba(0, 128, 128, 0.6), /* glow (light) */
+	inset 0 -4px 6px rgba(0, 50, 50, 0.6); /* inner shadow */
 	transition: all 0.3s ease;
 }
 
-	#btn-snow:hover {
+	#btn-snow:hover 
+	{
 		background-color: #00FFFF;
 		transform: translateY(-2px);
-		box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 255, 255, 0.8), /* Яркое свечение */
+		box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 255, 255, 0.8), /* glow (light) */
 		inset 0 -4px 6px rgba(0, 100, 100, 0.5);
 		color: #000080;
 	}
 
-	#btn-snow.active {
+	#btn-snow.active 
+	{
 		background-color: #483D8B;
 		animation: pulse-snow 2s infinite;
 		color: white;
 	}
 
-@keyframes pulse-snow {
-	0% {
+@keyframes pulse-snow 
+{
+	0% 
+	{
 		box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7);
 	}
 
-	70% {
+	70% 
+	{
 		box-shadow: 0 0 0 15px rgba(211, 47, 47, 0);
 	}
 
-	100% {
+	100% 
+	{
 		box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
 	}
 }
 
-#btn-audio {
+#btn-audio 
+{
 	background-color: #1E90FF;
 	color: white;
 	border: none;
@@ -233,7 +254,8 @@ h1
 	transition: all 0.3s ease;
 }
 
-	#btn-audio:hover {
+	#btn-audio:hover 
+	{
 		background-color: #7FFFD4;
 		transform: translateY(-2px);
 		box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5), 
@@ -242,12 +264,14 @@ h1
 		color: #000080;
 	}
 
-	#btn-audio.active {
+	#btn-audio.active 
+	{
 		background-color: #8B008B;
 		animation: pulse-music 2s infinite;
 	}
 
-#btn-music {
+#btn-music 
+{
 	background-color: #FF8C00;
 	color: white;
 	border: none;
@@ -262,43 +286,55 @@ h1
 	transition: all 0.3s ease;
 }
 
-	#btn-music:hover {
+	#btn-music:hover 
+	{
 		background-color: #FFA500;
-		box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 165, 0, 0.8), inset 0 -4px 6px rgba(150, 50, 0, 0.5);
+		box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5), 
+		0 0 25px rgba(255, 165, 0, 0.8), 
+		inset 0 -4px 6px rgba(150, 50, 0, 0.5);
 		transform: translateY(-2px);
 		color: #000080;
 	}
 
-	#btn-music.active {
+	#btn-music.active 
+	{
 		background-color: #9932CC;
 		animation: pulse-custom 2s infinite;
 	}
 
 
-@keyframes pulse-music {
-	0% {
+@keyframes pulse-music 
+{
+	0% 
+	{
 		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0.7);
 	}
 
-	70% {
+	70% 
+	{
 		box-shadow: 0 0 0 15px rgba(139, 0, 139, 0);
 	}
 
-	100% {
+	100% 
+	{
 		box-shadow: 0 0 0 0 rgba(139, 0, 139, 0);
 	}
 }
 
-@keyframes pulse-custom {
-	0% {
+@keyframes pulse-custom 
+{
+	0% 
+	{
 		box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7);
 	}
 
-	70% {
+	70% 
+	{
 		box-shadow: 0 0 0 15px rgba(211, 47, 47, 0);
 	}
 
-	100% {
+	100% 
+	{
 		box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
 	}
 }
@@ -341,68 +377,79 @@ h1
 	animation: spider-look 4s ease-in-out infinite;
 }
 
-@keyframes spider-look {
-	0% {
+@keyframes spider-look 
+{
+	0% 
+	{
 		transform: rotate(0deg) translateY(0);
 	}
 
-	25% {
+	25% 
+	{
 		transform: rotate(-5deg) translateY(-5px);
 	}
 
-	50% {
+	50% 
+	{
 		transform: rotate(0deg) translateY(0);
 	}
 
-	75% {
+	75% 
+	{
 		transform: rotate(5deg) translateY(-5px); 
 	}
 
-	100% {
+	100% 
+	{
 		transform: rotate(0deg) translateY(0);
 	}
 }
 
-.tech-ball {
-	width: 50px; /* Чуть шире обычных листьев, чтобы текст влезал */
+.tech-ball 
+{
+	width: 50px;
 	height: 50px;
-	font-size: 14px; /* Уменьшаем шрифт, чтобы C# и FreeBSD поместились */
+	font-size: 14px;
 	border-radius: 50%;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	font-weight: bold;
-	text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Тень для читаемости */
-	/* Эффект свечения (как у лампочки) */
+	text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* shadow so to read text */
+	/* Light effect (like light bulb) */
 	box-shadow: 0 0 15px currentColor, /* Свечение в цвет фона */
 	inset 0 -4px 5px rgba(0,0,0,0.4);
-	/* Анимация мерцания */
+	/* Flashing animation */
 	animation: glow 2s ease-in-out infinite alternate;
 }
 
-/* Мерцание */
-@keyframes glow {
-	from {
+/* Flashing */
+@keyframes glow 
+{
+	from 
+	{
 		filter: brightness(1);
 		transform: scale(1);
 	}
 
-	to {
-		filter: brightness(1.3); /* Ярче */
-		transform: scale(1.05); /* Чуть больше */
+	to 
+	{
+		filter: brightness(1.3);
+		transform: scale(1.05);
 	}
 }
 
-/* Для JS (желтый фон) делаем черный текст */
+/* for JS (yellow background) we add black font */
 .tech-ball[style*="F7DF1E"] {
 	text-shadow: none;
 	color: #000 !important;
 }
 
-.tree-topper {
+.tree-topper 
+{
 	width: 60px;
 	height: 60px;
-	background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00); /* Золотой объемный градиент */
+	background: radial-gradient(circle at 30% 30%, #FFD700, #FF8C00);
 	border-radius: 50%;
 	display: flex;
 	justify-content: center;
@@ -411,16 +458,17 @@ h1
 	font-weight: 900;
 	font-size: 32px;
 	color: #fff;
-	/* Тень и свечение */
-	box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), /* Яркое золотое свечение вокруг */
-	inset 0 -5px 8px rgba(150, 50, 0, 0.5); /* Внутренняя тень для объема */
-	/* Позиционирование */
-	margin-bottom: -10px; /* Опускаем шарик чуть ниже, чтобы он "сел" на ветки */
+	/* shadow and light */
+	box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), /* light */
+	inset 0 -5px 8px rgba(150, 50, 0, 0.5); /* inner shadow */
+	/* positioning */
+	margin-bottom: -10px;
 	z-index: 10;
 	position: relative;
 }
 
-.signature {
+.signature 
+{
 	margin-top: 10px;
 	margin-bottom: 20px;
 	width: 100%;
@@ -441,19 +489,23 @@ h1
 	opacity: 0;
 }
 
-@keyframes fadeInSignature {
-	0% {
+@keyframes fadeInSignature 
+{
+	0% 
+	{
 		opacity: 0;
 		transform: translateY(20px);
 	}
 
-	100% {
+	100% 
+	{
 		opacity: 1;
 		transform: translateY(0);
 	}
 }
 
-.php-img {
+.php-img 
+{
 	width: 320px;
 	height: auto;
 	position: fixed;
@@ -463,16 +515,20 @@ h1
 	animation: cat-bob 4s ease-in-out infinite;
 }
 
-@keyframes cat-bob {
-	0% {
+@keyframes cat-bob 
+{
+	0% 
+	{
 		transform: translateY(0) rotate(0deg);
 	}
 
-	50% {
+	50% 
+	{
 		transform: translateY(-10px) rotate(3deg);
 	}
 
-	100% {
+	100% 
+	{
 		transform: translateY(0) rotate(0deg);
 	}
 }
